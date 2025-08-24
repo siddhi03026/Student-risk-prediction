@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Dashboard</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="dashboard">
+    <aside class="sidebar">
+      <h2>Student</h2>
+      <ul>
+        <li><a href="#" onclick="showSection('student-home')">Home</a></li>
+        <li><a href="#" onclick="showSection('my-profile')">Profile</a></li>
+        <li><a href="#" onclick="showSection('my-progress')">My Progress</a></li>
+        <li><a href="#" onclick="showSection('my-risk')">Risk Analysis</a></li>
+        <li><a href="#" onclick="logout()">Logout</a></li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+      <section id="student-home" class="content-section active">
+        <h2>Welcome, <span id="stu-username"></span></h2>
+        <div class="stats-row">
+          <div class="card"><h3>My Marks</h3><p id="stu-marks">-</p></div>
+          <div class="card"><h3>My Attendance</h3><p id="stu-attendance">-</p></div>
+          <div class="card"><h3>Class Avg Performance</h3><p id="class-performance">-</p></div>
+        </div>
+      </section>
+
+      <section id="my-profile" class="content-section">
+        <h2>My Profile</h2>
+        <p><strong>Username:</strong> <span id="profile-username"></span></p>
+        <p><strong>Role:</strong> Student</p>
+      </section>
+
+      <section id="my-progress" class="content-section">
+        <h2>My Progress</h2>
+        <canvas id="myLineChart"></canvas>
+        <h3 style="margin-top:16px;">Prediction</h3>
+        <p id="stu-prediction"></p>
+      </section>
+
+      <section id="my-risk" class="content-section">
+        <h2>Risk Analysis</h2>
+        <div class="risk-row">
+          <div class="chart-card">
+            <h4>My Risk Meter</h4>
+            <canvas id="myRiskChart"></canvas>
+            <p id="myRiskText" class="risk-badge"></p>
+          </div>
+          <div class="chart-card">
+            <h4>What affects risk?</h4>
+            <ul>
+              <li>Marks (70% weight)</li>
+              <li>Attendance (30% weight)</li>
+            </ul>
+            <p class="hint">Tip: Increase study hours/consistency to improve marks; maintain attendance ≥ 75%.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Floating Chatbot -->
+  <div class="chatbot-icon" onclick="toggleChat()">💬</div>
+  <div class="chatbot-window" id="chatbot">
+    <div class="chat-header">Assistant (Student)</div>
+    <div class="chat-body" id="chatBody"></div>
+    <div class="chat-footer">
+      <input type="text" id="chatInput" placeholder="Ask about my risk, marks, attendance...">
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>

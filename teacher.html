@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Teacher Dashboard</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="dashboard">
+    <aside class="sidebar">
+      <h2>Teacher</h2>
+      <ul>
+        <li><a href="#" onclick="showSection('add-student')">Add / Manage Students</a></li>
+        <li><a href="#" onclick="showSection('reports')">Reports & Charts</a></li>
+        <li><a href="#" onclick="showSection('student-view')">Student View</a></li>
+        <li><a href="#" onclick="logout()">Logout</a></li>
+      </ul>
+      <div class="sidebar-meta">Total Students: <strong id="totalStudents">0</strong></div>
+    </aside>
+
+    <main class="main-content">
+      <!-- Add / Manage Students -->
+      <section id="add-student" class="content-section active">
+        <h2>Add Student Data</h2>
+        <form id="studentDataForm">
+          <input type="text" id="studentName" placeholder="Student Username/Name" required>
+          <input type="number" id="studentMarks" placeholder="Marks (0-100)" min="0" max="100" required>
+          <input type="number" id="studentHours" placeholder="Study Hours" min="0" required>
+          <input type="number" id="studentAttendance" placeholder="Attendance % (0-100)" min="0" max="100" required>
+          <button type="submit">Save / Add</button>
+          <input type="hidden" id="editIndex" value="">
+        </form>
+
+        <h3>Student List</h3>
+        <table id="studentTable">
+          <thead>
+            <tr><th>Name</th><th>Marks</th><th>Hours</th><th>Attendance</th><th>Risk</th><th>Actions</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+
+      <!-- Reports -->
+      <section id="reports" class="content-section">
+        <h2>Reports & Charts</h2>
+        <div class="charts-row">
+          <div class="chart-card">
+            <h4>Marks Comparison</h4>
+            <canvas id="marksBarChart"></canvas>
+          </div>
+          <div class="chart-card">
+            <h4>Attendance Bands</h4>
+            <canvas id="attendancePieChart"></canvas>
+          </div>
+          <div class="chart-card">
+            <h4>Risk Distribution</h4>
+            <canvas id="riskChart"></canvas>
+          </div>
+        </div>
+        <div style="margin-top:20px;">
+          <h4>Class Performance Index</h4>
+          <p id="classIndexText"></p>
+          <div class="progress-wrap"><div id="classProgress" class="progress-bar"></div></div>
+        </div>
+      </section>
+
+      <!-- Student View -->
+      <section id="student-view" class="content-section">
+        <h2>Student View</h2>
+        <p>Select a student from the table to view details and trend.</p>
+        <div id="singleStudentDetail"></div>
+        <canvas id="singleStudentChart"></canvas>
+      </section>
+    </main>
+  </div>
+
+  <!-- Floating Chatbot -->
+  <div class="chatbot-icon" onclick="toggleChat()">💬</div>
+  <div class="chatbot-window" id="chatbot">
+    <div class="chat-header">Assistant (Teacher)</div>
+    <div class="chat-body" id="chatBody"></div>
+    <div class="chat-footer">
+      <input type="text" id="chatInput" placeholder="Ask: high risk list, how to add, averages...">
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>
